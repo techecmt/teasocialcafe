@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, ExternalLink, Facebook, Instagram, MapPin, Phone } from "lucide-react";
+import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { BUSINESS, SITE_URL } from "@/lib/seo";
 import BirthdaySheet from "./BirthdaySheet";
 import BookingSheet from "./BookingSheet";
 import CorporateSheet from "./CorporateSheet";
+import FollowRow from "./FollowRow";
 import { cardBase, cardFeatured, cardIdle } from "./cardStyles";
 import { LINK_GROUPS } from "./links";
 import ShareButton from "./ShareButton";
@@ -26,32 +27,6 @@ export const metadata: Metadata = {
     images: [{ url: "/HeroImage.jpg", width: 1200, height: 630, alt: BUSINESS.name }],
   },
 };
-
-/* Lucide has Facebook and Instagram, but no TikTok glyph — this is the
-   same stroke-weight note used by most Lucide-adjacent sets. */
-function TikTokIcon({ className, ...props }: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      {...props}
-    >
-      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-    </svg>
-  );
-}
-
-const socials = [
-  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61577651706119", Icon: Facebook },
-  { label: "Instagram", href: "https://www.instagram.com/teasocialcafe.qa/", Icon: Instagram },
-  { label: "TikTok", href: "https://www.tiktok.com/@tea.social.cafe", Icon: TikTokIcon },
-];
 
 /* Applied to the copy that sits directly on the video rather than on a card. */
 const textOnVideo = "[text-shadow:0_1px_14px_rgba(0,0,0,0.9)]";
@@ -82,23 +57,6 @@ export default function LinksPage() {
           <p className={`mt-3 text-sm text-balance text-white/85 ${textOnVideo}`}>
             Bubble tea, specialty coffee &amp; fresh snacks — Mirage Residence, Doha.
           </p>
-
-          {socials.length > 0 && (
-            <div className="mt-5 flex items-center gap-3">
-              {socials.map(({ label, href, Icon }) => (
-                <TrackedLink
-                  key={label}
-                  href={href}
-                  title={label}
-                  group="Social"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-black/30 backdrop-blur-md transition hover:bg-black/45 active:scale-95"
-                >
-                  <Icon className="h-5 w-5" aria-hidden />
-                  <span className="sr-only">{label}</span>
-                </TrackedLink>
-              ))}
-            </div>
-          )}
         </header>
 
         {/* Quick actions — chat, call, pass the page on. */}
@@ -126,6 +84,15 @@ export default function LinksPage() {
           </TrackedLink>
           <ShareButton className="flex h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-black/30 text-sm font-medium backdrop-blur-md transition hover:bg-black/45 active:scale-95" />
         </div>
+
+        {/* Following is the cheapest thing we ask for, so it sits high — above
+            the booking cards, which are a much bigger commitment. */}
+        <section className="mt-9">
+          <h2 className={`font-subheading mb-3 px-1 text-[11px] text-white/70 ${textOnVideo}`}>
+            Follow Us
+          </h2>
+          <FollowRow />
+        </section>
 
         {/* Reservations happen in-page — see BookingSheet. */}
         <section className="mt-9">

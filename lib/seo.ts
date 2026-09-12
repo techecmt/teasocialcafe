@@ -7,6 +7,31 @@
 
 export const SITE_URL = "https://teasocialcafe-qa.com";
 
+/**
+ * Official social profiles, in the order they're shown on /links.
+ *
+ * One list feeds the follow buttons and schema `sameAs`, so a new profile is
+ * added in exactly one place. Instagram leads because it is where this page's
+ * traffic comes from — /links is the link in that bio.
+ */
+export const SOCIAL_PROFILES = [
+  {
+    label: "Instagram",
+    handle: "@teasocialcafe.qa",
+    href: "https://www.instagram.com/teasocialcafe.qa/",
+  },
+  {
+    label: "Facebook",
+    handle: "Tea Social Cafe",
+    href: "https://www.facebook.com/profile.php?id=61577651706119",
+  },
+  {
+    label: "TikTok",
+    handle: "@tea.social.cafe",
+    href: "https://www.tiktok.com/@tea.social.cafe",
+  },
+] as const;
+
 export const BUSINESS = {
   name: "Tea Social Cafe",
   /* Arabic alternate name — Qatar is bilingual, so this helps Google associate
@@ -35,12 +60,9 @@ export const BUSINESS = {
      Left null on purpose: a mis-placed map pin hurts local SEO more than a
      missing one. Once set, schema `geo` is emitted automatically. */
   geo: null as { latitude: number; longitude: number } | null,
-  /* Verified-looking official profile. Add Snapchat here too once confirmed. */
-  sameAs: [
-    "https://www.facebook.com/profile.php?id=61577651706119",
-    "https://www.instagram.com/teasocialcafe.qa/",
-    "https://www.tiktok.com/@tea.social.cafe",
-  ],
+  /* Derived from SOCIAL_PROFILES so schema and the page can never drift apart.
+     Add Snapchat to that list once the handle is confirmed. */
+  sameAs: SOCIAL_PROFILES.map((profile) => profile.href),
   priceRange: "$$",
   currenciesAccepted: "QAR",
   servesCuisine: ["Bubble Tea", "Coffee", "Snacks"],
