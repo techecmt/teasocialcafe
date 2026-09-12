@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   MapPin,
   Phone,
@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import FrameText from "./FrameText";
 import { submitBooking } from "@/lib/bookings";
+import { trackForm } from "@/lib/analytics";
 
 const contacts = [
   { icon: MapPin, title: "Physical Address", lines: ["Building 8 (Mirage Residence), Street 880", "Doha, Qatar"] },
@@ -55,6 +56,19 @@ export default function EventForm() {
   const pct = ((persons - 1) / (40 - 1)) * 100;
   const needsOther = category === "Others";
 
+  /**
+   * This form is always on screen, so there is no "opened" moment to count.
+   * The first focus into any field is the equivalent signal — the point where
+   * a reader became someone filling in a form. Guarded by a ref so tabbing
+   * between fields reports one start, not one per field.
+   */
+  const started = useRef(false);
+  const handleFirstInteraction = () => {
+    if (started.current) return;
+    started.current = true;
+    trackForm({ form: "events", step: "start", name: "Event enquiry" });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
@@ -78,8 +92,15 @@ export default function EventForm() {
         preferred_date: date || "Not specified",
         message: message.trim() || "No additional details",
       });
+      trackForm({
+        form: "events",
+        step: "submit",
+        name: "Event enquiry",
+        detail: { guests, event_type: eventType, preferred_date: date || "Not specified" },
+      });
       setSent(true);
     } catch {
+      trackForm({ form: "events", step: "error", name: "Event enquiry" });
       setError(
         "We couldn't send your enquiry just now. Please try again, or call us on +974 5585 0343.",
       );
@@ -143,7 +164,11 @@ export default function EventForm() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+              <form
+                onSubmit={handleSubmit}
+                onFocus={handleFirstInteraction}
+                className="mt-8 space-y-6"
+              >
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
                     <label htmlFor="ev-name" className={labelClass}>Name *</label>

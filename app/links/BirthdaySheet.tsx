@@ -22,6 +22,7 @@ import { submitBooking } from "@/lib/bookings";
 import { addDays, formatDate, formatTime, toDateInput } from "./booking";
 import { chipClass, fieldClass, labelClass } from "./formStyles";
 import Sheet, { SHEET_BG } from "./Sheet";
+import { trackForm } from "@/lib/analytics";
 import { trackLinkClick } from "./track";
 
 const MIN_GUESTS = 5;
@@ -109,12 +110,23 @@ export default function BirthdaySheet() {
     );
 
   const handleOpen = () => {
+    // Two events on purpose: the card click keeps this comparable with every
+    // other card on the page, the form start opens the booking funnel.
     trackLinkClick({
       title: "Book a Birthday Party",
       group: "Reserve",
       href: "/links#birthday-booking",
     });
+    trackForm({ form: "birthday", step: "start", name: "Birthday booking" });
     setOpen(true);
+  };
+
+  /** Closing a filled-in-but-unsent form is the signal that it asked too much. */
+  const handleClose = () => {
+    if (!sent && !submitting) {
+      trackForm({ form: "birthday", step: "abandon", name: "Birthday booking" });
+    }
+    setOpen(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -142,13 +154,20 @@ export default function BirthdaySheet() {
         notes: notes.trim() || "None",
       });
 
-      trackLinkClick({
-        title: "Birthday booking submitted",
-        group: "Reserve",
-        href: "/links#birthday-booking",
+      trackForm({
+        form: "birthday",
+        step: "submit",
+        name: "Birthday booking",
+        detail: {
+          guests: guestLabel,
+          date,
+          time,
+          extras: extras.length ? extras.join(", ") : "None selected",
+        },
       });
       setSent(true);
     } catch {
+      trackForm({ form: "birthday", step: "error", name: "Birthday booking" });
       setError(
         `We couldn't send your request just now. Please try again, or call us on ${BUSINESS.telephone}.`,
       );
@@ -220,7 +239,7 @@ export default function BirthdaySheet() {
 
       <Sheet
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={handleClose}
         titleId="birthday-title"
         title="Birthday at Tea Social"
         subtitle={sent ? "Request sent" : "Tell us the plan — we'll set the table."}

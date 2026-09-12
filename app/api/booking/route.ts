@@ -15,6 +15,7 @@ const FORM_LABELS = {
   table: "Table booking",
   birthday: "Birthday booking",
   events: "Event enquiry",
+  corporate: "Corporate privilege enrolment",
 } as const;
 
 type Form = keyof typeof FORM_LABELS;

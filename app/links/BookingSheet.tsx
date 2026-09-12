@@ -24,6 +24,7 @@ import { addDays, formatDate, formatTime, toDateInput } from "./booking";
 import { cardBase, cardFeatured } from "./cardStyles";
 import { chipClass, fieldClass, labelClass } from "./formStyles";
 import Sheet, { SHEET_BG } from "./Sheet";
+import { trackForm } from "@/lib/analytics";
 import { trackLinkClick } from "./track";
 
 const MAX_GUESTS = 20;
@@ -83,12 +84,23 @@ export default function BookingSheet() {
   const summary = `${guestLabel} ${guests === 1 ? "guest" : "guests"} · ${formatDate(date)} · ${formatTime(time)}`;
 
   const handleOpen = () => {
+    // Two events on purpose: the card click keeps this comparable with every
+    // other card on the page, the form start opens the booking funnel.
     trackLinkClick({
       title: "Reserve a Table",
       group: "Reserve",
       href: "/links#book-a-table",
     });
+    trackForm({ form: "table", step: "start", name: "Table booking" });
     setOpen(true);
+  };
+
+  /** Closing a filled-in-but-unsent form is the signal that it asked too much. */
+  const handleClose = () => {
+    if (!sent && !submitting) {
+      trackForm({ form: "table", step: "abandon", name: "Table booking" });
+    }
+    setOpen(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -113,13 +125,15 @@ export default function BookingSheet() {
         notes: notes.trim() || "None",
       });
 
-      trackLinkClick({
-        title: "Table booking submitted",
-        group: "Reserve",
-        href: "/links#book-a-table",
+      trackForm({
+        form: "table",
+        step: "submit",
+        name: "Table booking",
+        detail: { guests: guestLabel, occasion, date, time },
       });
       setSent(true);
     } catch {
+      trackForm({ form: "table", step: "error", name: "Table booking" });
       setError(
         `We couldn't send your request just now. Please try again, or call us on ${BUSINESS.telephone}.`,
       );
@@ -162,7 +176,7 @@ export default function BookingSheet() {
 
       <Sheet
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={handleClose}
         titleId="booking-title"
         title="Reserve a Table"
         subtitle={

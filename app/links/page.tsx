@@ -5,6 +5,7 @@ import { Clock, ExternalLink, Facebook, Instagram, MapPin, Phone } from "lucide-
 import { BUSINESS, SITE_URL } from "@/lib/seo";
 import BirthdaySheet from "./BirthdaySheet";
 import BookingSheet from "./BookingSheet";
+import CorporateSheet from "./CorporateSheet";
 import { cardBase, cardFeatured, cardIdle } from "./cardStyles";
 import { LINK_GROUPS } from "./links";
 import ShareButton from "./ShareButton";
@@ -133,6 +134,15 @@ export default function LinksPage() {
             <BookingSheet />
             <BirthdaySheet />
           </div>
+        </section>
+
+        {/* Corporate partnerships — its own heading rather than a row under
+            "Reserve", since enrolling is a standing perk, not a one-off booking. */}
+        <section className="mt-9">
+          <h2 className={`font-subheading mb-3 px-1 text-[11px] text-white/70 ${textOnVideo}`}>
+            Corporate
+          </h2>
+          <CorporateSheet />
         </section>
 
         {/* Outbound links */}
