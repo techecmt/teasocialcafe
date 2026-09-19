@@ -15,6 +15,7 @@ const navItems = [
   { label: "Menu", href: "/#menu" },
   { label: "Loyalty", href: "/#loyalty" },
   { label: "Events", href: "/events-planning-in-qatar" },
+  { label: "Catering", href: "/catering-in-qatar" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -53,13 +54,13 @@ export default function Navbar() {
           <Image src="/whitelogo.webp" alt="Tea Social Cafe" width={160} height={40} priority className="h-auto w-[130px] drop-shadow-md sm:w-[150px] lg:w-[160px]" />
         </Link>
 
-        {/* The full GooeyNav + contact pill only fit comfortably from ~1024px, so
-            tablets (768–1023px) keep the clean hamburger layout below. */}
+        {/* With seven links, the full GooeyNav + contact pill only fit from
+            ~1280px, so tablets and small laptops keep the hamburger layout. */}
         {/* GooeyNav seeds its highlight from initialActiveIndex once and then
             owns it, so in-page clicks animate normally. Keying on the
             route-derived index re-seeds it on an actual navigation, which is
             the only time the current page disagrees with the highlight. */}
-        <div className="hidden lg:flex">
+        <div className="hidden xl:flex">
           <GooeyNav
             key={activeIndex}
             items={navItems}
@@ -72,9 +73,9 @@ export default function Navbar() {
           />
         </div>
 
-        <div className="hidden items-center gap-2 rounded-full bg-white/10 px-2 py-1 text-xs shadow-lg ring-1 ring-white/20 backdrop-blur-md lg:flex">
-          <span className="hidden pl-2 text-[11px] text-zinc-200 lg:inline">Call or WhatsApp</span>
-          <a href="tel:+97455850343" className="hover-lift rounded-full bg-(--brand-accent) px-3 py-1.5 text-[11px] font-semibold text-[#073231]">+974 5585 0343</a>
+        <div className="hidden items-center gap-2 rounded-full bg-white/10 px-2 py-1 text-xs shadow-lg ring-1 ring-white/20 backdrop-blur-md xl:flex">
+          <span className="hidden pl-2 text-[11px] text-zinc-200 2xl:inline">Call or WhatsApp</span>
+          <a href="tel:+97455850343" className="hover-lift whitespace-nowrap rounded-full bg-(--brand-accent) px-3 py-1.5 text-[11px] font-semibold text-[#073231]">+974 5585 0343</a>
           <a href="mailto:info@teasocialcafe-qa.com" className="rounded-full bg-white/5 px-3 py-1.5 text-[11px] font-medium text-zinc-100 hover:bg-white/15">Email</a>
         </div>
 
@@ -84,15 +85,15 @@ export default function Navbar() {
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           // h-11/w-11 = 44px, the minimum comfortable touch-target size.
-          className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition-colors hover:bg-white/20 lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition-colors hover:bg-white/20 xl:hidden"
         >
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       <div
-        className={`overflow-hidden border-t border-white/10 bg-[#062b2a]/97 backdrop-blur-md transition-[max-height] duration-300 lg:hidden ${
-          mobileOpen ? "max-h-96" : "max-h-0 border-t-0"
+        className={`overflow-hidden border-t border-white/10 bg-[#062b2a]/97 backdrop-blur-md transition-[max-height] duration-300 xl:hidden ${
+          mobileOpen ? "max-h-112" : "max-h-0 border-t-0"
         }`}
       >
         <nav className="flex flex-col gap-1 px-4 py-3">

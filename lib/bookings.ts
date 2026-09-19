@@ -7,7 +7,7 @@
  * readable, so a failure is a failure the form can honestly report.
  */
 
-export type BookingForm = "table" | "birthday" | "events" | "corporate";
+export type BookingForm = "table" | "birthday" | "events" | "corporate" | "catering";
 
 /** Posts one submission. Throws if it did not send. */
 export async function submitBooking(form: BookingForm, fields: Record<string, unknown>) {

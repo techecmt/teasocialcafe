@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "./components/Hero";
 import BrewingStrip from "./components/BrewingStrip";
 import Featured from "./components/Featured";
+import CateringSection from "./components/CateringSection";
 import DrinkShowcase from "./components/DrinkShowcase";
 import Loyalty from "./components/Loyalty";
 import EventForm from "./components/EventForm";
@@ -61,6 +62,7 @@ export default function Home() {
       <Hero />
       <BrewingStrip />
       <Featured />
+      <CateringSection />
       <DrinkShowcase />
       <Loyalty />
       <EventForm />

@@ -117,6 +117,20 @@ export const KEYWORDS = {
     "حجز حفلات أعياد الميلاد الدوحة",
     "قاعة حفلات الدوحة",
   ],
+  catering: [
+    "catering services Qatar",
+    "catering Doha",
+    "corporate catering Qatar",
+    "office catering Doha",
+    "breakfast catering Doha",
+    "event catering Qatar",
+    "buffet catering Doha",
+    "Tea Social Cafe catering",
+    /* Arabic */
+    "خدمات تموين قطر",
+    "تموين حفلات الدوحة",
+    "بوفيه الدوحة",
+  ],
 } as const;
 
 /* -------------------------------------------------------------------------- */

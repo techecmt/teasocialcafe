@@ -26,7 +26,7 @@
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
 
 /** Matches the form keys the /api/booking route accepts. */
-export type FormId = "table" | "birthday" | "events" | "corporate";
+export type FormId = "table" | "birthday" | "events" | "corporate" | "catering";
 
 export type FormStep = "start" | "submit" | "error" | "abandon";
 
