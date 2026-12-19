@@ -50,12 +50,18 @@ export default function FrameText({
   let delayIndex = 0;
 
   return (
-    <Component ref={ref} className={`frame-text${inView ? " in-view" : ""} ${className}`}>
+    <Component
+      ref={ref}
+      className={`frame-text${inView ? " in-view" : ""} ${className}`}
+      // Per-letter spans read as spelled-out letters in some screen readers;
+      // give them the whole text instead. Search engines still see it inline.
+      aria-label={splitBy === "char" ? text : undefined}
+    >
       {words.map((word, wi) => {
         const pieces = splitBy === "char" ? Array.from(word) : [word];
         return (
           <Fragment key={wi}>
-            <span className="frame-text-word">
+            <span className="frame-text-word" aria-hidden={splitBy === "char" ? true : undefined}>
               {pieces.map((piece, pi) => (
                 <span
                   key={pi}

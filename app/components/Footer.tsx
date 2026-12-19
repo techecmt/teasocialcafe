@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="mt-20">
@@ -9,6 +11,10 @@ export default function Footer() {
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             Tea Social Cafe serves authentic bubble tea, specialty coffee, and fresh snacks in the heart of Doha.
           </p>
+          <ul className="mt-3 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <li><Link className="underline hover:text-black dark:hover:text-white" href="/catering-in-qatar">Catering services in Qatar</Link></li>
+            <li><Link className="underline hover:text-black dark:hover:text-white" href="/events-planning-in-qatar">Event planning in Doha</Link></li>
+          </ul>
         </div>
         <div>
           <h4 className="mb-2 text-sm font-semibold tracking-wider text-zinc-600 dark:text-zinc-300">Contact</h4>

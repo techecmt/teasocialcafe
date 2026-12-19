@@ -20,8 +20,8 @@ import FrameText from "../components/FrameText";
 import CateringForm from "../components/CateringForm";
 import DriftWall from "@/components/DriftWall";
 import FaqAccordion, { type Faq } from "../events-planning-in-qatar/FaqAccordion";
-import { CATERING_MENU, CATERING_PATH, CATERING_PHOTOS } from "@/lib/catering";
-import { SITE_URL, BUSINESS_ID, KEYWORDS, jsonLdGraph } from "@/lib/seo";
+import { CATERING_MENU, CATERING_PATH, CATERING_PHOTOS, CATERING_UPDATED } from "@/lib/catering";
+import { SITE_URL, BUSINESS, BUSINESS_ID, KEYWORDS, jsonLdGraph } from "@/lib/seo";
 
 /* -------------------------------------------------------------------------- */
 /* SEO                                                                        */
@@ -32,7 +32,7 @@ const OG_IMAGE = CATERING_PHOTOS[0];
 export const metadata: Metadata = {
   // `absolute` bypasses the layout's "%s | Tea Social Cafe" template so the
   // brand isn't appended twice.
-  title: { absolute: "Catering Services in Qatar | Corporate & Event Catering Doha | Tea Social Cafe" },
+  title: { absolute: "Catering Services in Qatar | Corporate Catering Doha | Tea Social Cafe" },
   description:
     "Corporate and event catering in Doha, Qatar from Tea Social Cafe. Fresh sandwiches, pastries, savoury bites, fruit cups, desserts and juices, as a full buffet setup or drop-off delivery. Request a quote today.",
   keywords: [...KEYWORDS.catering],
@@ -90,7 +90,24 @@ const steps = [
   { icon: UtensilsCrossed, title: "Set Up & Served", desc: "Choose a full buffet setup with stands and labels, or a simple drop-off." },
 ];
 
+/* Key facts, shown as a table near the top of the page. A short table of
+   plain facts is the passage search engines and AI answers quote most easily,
+   so keep every row true and specific. */
+const facts: { label: string; value: string }[] = [
+  { label: "Service area", value: "Doha and nearby areas in Qatar" },
+  { label: "Occasions", value: "Office breakfasts, corporate meetings, conferences & seminars, private parties" },
+  { label: "Service styles", value: "Full buffet setup (stands, domes, labelled platters) or drop-off delivery" },
+  { label: "Menu", value: "Sandwiches & wraps, pastries, savoury bites, fruit & salad cups, desserts, fresh juices" },
+  { label: "Dietary needs", value: "Vegetarian, allergy and other requirements planned on request" },
+  { label: "Kitchen", value: "Tea Social Cafe, Mirage Residence, Street 880, Doha" },
+  { label: "Quotes", value: "Online form on this page or +974 5585 0343" },
+];
+
 const faqs: Faq[] = [
+  {
+    q: "Who provides corporate catering in Doha?",
+    a: "Tea Social Cafe provides corporate catering across Doha from its kitchen at Mirage Residence. We cater office breakfasts, meetings, conferences and seminars with sandwiches, pastries, savoury bites, fruit cups, desserts and fresh juices, as a full buffet setup or a drop-off delivery.",
+  },
   {
     q: "Where in Qatar do you provide catering?",
     a: "We cater events across Doha and nearby areas. Put your event location in the enquiry form and we'll confirm delivery for your area.",
@@ -102,6 +119,14 @@ const faqs: Faq[] = [
   {
     q: "Do you set up the buffet or just deliver?",
     a: "Both. Choose a full buffet setup with stands, domes and labelled platters, or a drop-off delivery packed and ready to serve.",
+  },
+  {
+    q: "Do you cater office breakfasts in Doha?",
+    a: "Yes. Office breakfasts are one of our most requested spreads: butter croissants, cinnamon rolls, muffins, fruit cups, yoghurt parfaits and fresh juice, delivered to your office ready for the team.",
+  },
+  {
+    q: "Can you add bubble tea or coffee to a catering order?",
+    a: "Yes. Alongside fresh juices, we can add our bubble tea and specialty coffee to your catering on request. Mention it in the enquiry form.",
   },
   {
     q: "Can you cater for dietary requirements?",
@@ -133,6 +158,29 @@ const jsonLd = jsonLdGraph([
     ],
     image: CATERING_PHOTOS.slice(0, 6).map((p) => `${SITE_URL}${p.src}`),
     url: `${SITE_URL}${CATERING_PATH}`,
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${SITE_URL}${CATERING_PATH}#quote`,
+      servicePhone: BUSINESS.telephone,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Catering menu",
+      itemListElement: CATERING_MENU.map((m) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: `${m.title} catering`, description: m.desc },
+      })),
+    },
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${SITE_URL}${CATERING_PATH}#webpage`,
+    url: `${SITE_URL}${CATERING_PATH}`,
+    name: "Catering Services in Qatar",
+    inLanguage: "en",
+    dateModified: CATERING_UPDATED,
+    about: { "@id": BUSINESS_ID },
+    primaryImageOfPage: `${SITE_URL}${OG_IMAGE.src}`,
   },
   {
     "@type": "FAQPage",
@@ -199,10 +247,56 @@ export default function CateringPage() {
         </div>
       </section>
 
+      {/* ------------------------------------------------------- Answer block */}
+      {/* A plain, self-contained summary high on the page: who caters, what,
+          where and how to book. Search engines and AI answers quote this kind
+          of passage directly, so keep it factual. */}
+      <section className="mx-auto max-w-6xl px-4 pt-20">
+        <div className="grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <h2 className="font-subheading text-xl md:text-2xl">Corporate and event catering in Doha</h2>
+            <span className="heading-accent" />
+            <p className="mt-5 text-zinc-700 dark:text-zinc-300">
+              Tea Social Cafe is a café at Mirage Residence in Doha that caters offices and events across Qatar. Our
+              kitchen prepares every spread fresh on the day: boxed sandwiches and wraps, butter croissants and pastries,
+              savoury bites like mini burgers and samosas, fruit and salad cups, desserts such as fruit tarts and
+              mahalabiya, and fresh juices.
+            </p>
+            <p className="mt-4 text-zinc-700 dark:text-zinc-300">
+              You can choose a full buffet setup, with stands, domes and labelled platters, or a drop-off delivery packed
+              and ready to serve. We cater office breakfasts, corporate meetings, conferences, seminars and private
+              parties, and we plan each menu around your headcount, budget and dietary needs. To book, send your date,
+              headcount and location through the <a href="#quote" className="text-(--brand) underline dark:text-(--brand-accent)">catering form</a> or
+              call <a href="tel:+97455850343" className="text-(--brand) underline dark:text-(--brand-accent)">+974 5585 0343</a>.
+            </p>
+            <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+              Would you rather host at the café? See our{" "}
+              <Link href="/events-planning-in-qatar" className="underline">event packages in Doha</Link>, or read our{" "}
+              <Link href="/blog/hi-tea-culture-in-qatar" className="underline">guide to hi-tea in Qatar</Link>.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-950">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Tea Social Cafe catering at a glance</caption>
+              <tbody className="divide-y divide-black/5 dark:divide-white/10">
+                {facts.map((f) => (
+                  <tr key={f.label}>
+                    <th scope="row" className="w-36 bg-(--brand)/5 px-4 py-3 align-top font-semibold text-zinc-900 dark:bg-white/5 dark:text-zinc-100">
+                      {f.label}
+                    </th>
+                    <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">{f.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* ----------------------------------------------------------- Occasions */}
       <section className="mx-auto max-w-6xl px-4 py-20">
         <div className="text-center">
-          <FrameText as="h2" text="Catering for Every Occasion" className="font-subheading block text-xl md:text-2xl" />
+          <FrameText as="h2" text="What Events Do We Cater?" className="font-subheading block text-xl md:text-2xl" />
           <span className="heading-accent mx-auto" />
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -225,7 +319,7 @@ export default function CateringPage() {
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-[#f7efe6] to-white dark:from-zinc-900 dark:to-black" />
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center">
-            <FrameText as="h2" text="What's on the Menu" className="font-subheading block text-xl md:text-2xl" />
+            <FrameText as="h2" text="What's on Our Catering Menu?" className="font-subheading block text-xl md:text-2xl" />
             <span className="heading-accent mx-auto" />
             <p className="mx-auto mt-4 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
               Mix and match from our catering favourites. Every spread is built around your event.
@@ -299,7 +393,7 @@ export default function CateringPage() {
       <section className="bg-linear-to-r from-(--brand) to-[#062b2a] py-16 text-white">
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center">
-            <FrameText as="h2" text="How It Works" className="font-subheading block text-xl md:text-2xl" />
+            <FrameText as="h2" text="How Does Catering Booking Work?" className="font-subheading block text-xl md:text-2xl" />
             <span className="heading-accent mx-auto" />
           </div>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -327,12 +421,18 @@ export default function CateringPage() {
       {/* ----------------------------------------------------------------- FAQ */}
       <section className="mx-auto max-w-6xl px-4 py-20">
         <div className="text-center">
-          <FrameText as="h2" text="Catering FAQs" className="font-subheading block text-xl md:text-2xl" />
+          <FrameText as="h2" text="Catering in Qatar: FAQs" className="font-subheading block text-xl md:text-2xl" />
           <span className="heading-accent mx-auto" />
         </div>
         <div className="mt-10">
           <FaqAccordion items={faqs} />
         </div>
+        <p className="mt-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          Last updated{" "}
+          <time dateTime={CATERING_UPDATED}>
+            {new Date(CATERING_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+          </time>
+        </p>
       </section>
 
       {/* ------------------------------------------------------------ CTA band */}

@@ -8,6 +8,10 @@
 
 export const CATERING_PATH = "/catering-in-qatar";
 
+/** Bump when the catering page's facts change: it feeds the visible
+ *  "Last updated" line and the page's schema `dateModified`. */
+export const CATERING_UPDATED = "2026-12-19";
+
 export type CateringPhoto = { src: string; alt: string };
 
 export const CATERING_PHOTOS: CateringPhoto[] = [
